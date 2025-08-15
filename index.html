@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Windows Vista (Web)</title>
+  <meta name="description" content="A playful, Windows Vista–inspired desktop built with HTML, CSS and JS for GitHub Pages." />
+  <link rel="icon" href="assets/orb.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="desktop" class="desktop" aria-label="Desktop" role="application" tabindex="0">
+    <div class="desktop-icons" role="list" aria-label="Desktop icons">
+      <button class="icon" data-app="computer" role="listitem" aria-label="Computer">
+        <img src="assets/computer.svg" alt="" />
+        <span>Computer</span>
+      </button>
+      <button class="icon" data-app="notepad" role="listitem" aria-label="Notepad">
+        <img src="assets/notepad.svg" alt="" />
+        <span>Notepad</span>
+      </button>
+      <button class="icon" data-app="about" role="listitem" aria-label="About">
+        <img src="assets/info.svg" alt="" />
+        <span>About</span>
+      </button>
+      <button class="icon" data-app="recycle" role="listitem" aria-label="Recycle Bin">
+        <img src="assets/recycle.svg" alt="" />
+        <span>Recycle Bin</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="taskbar" role="toolbar" aria-label="Taskbar">
+    <button id="startBtn" class="start-btn" aria-haspopup="true" aria-controls="startMenu" aria-expanded="false" title="Start">
+      <img src="assets/orb.svg" alt="Start" />
+    </button>
+    <div id="taskArea" class="task-area" aria-live="polite"></div>
+    <div class="tray">
+      <span id="clock" class="clock" aria-live="polite" aria-label="Clock"></span>
+    </div>
+  </div>
+
+  <div id="startMenu" class="start-menu" role="menu" aria-label="Start Menu" hidden>
+    <div class="start-col left">
+      <button class="start-item" data-app="computer" role="menuitem">
+        <img src="assets/computer.svg" alt="" /> Computer
+      </button>
+      <button class="start-item" data-app="notepad" role="menuitem">
+        <img src="assets/notepad.svg" alt="" /> Notepad
+      </button>
+      <button class="start-item" data-app="about" role="menuitem">
+        <img src="assets/info.svg" alt="" /> About
+      </button>
+    </div>
+    <div class="start-col right">
+      <button class="start-item secondary" data-app="welcome" role="menuitem">
+        <img src="assets/star.svg" alt="" /> Welcome
+      </button>
+      <a class="start-item secondary" href="https://github.com/" target="_blank" rel="noopener">
+        <img src="assets/internet.svg" alt="" /> Internet
+      </a>
+      <button id="shutdownBtn" class="shutdown" role="menuitem">
+        <img src="assets/power.svg" alt="" /> Shut down
+      </button>
+    </div>
+  </div>
+
+  <template id="windowTemplate">
+    <div class="window" role="dialog" aria-modal="false">
+      <div class="titlebar">
+        <div class="title">
+          <img class="title-icon" alt="" />
+          <span class="title-text"></span>
+        </div>
+        <div class="window-controls">
+          <button class="btn min" title="Minimize" aria-label="Minimize">—</button>
+          <button class="btn max" title="Maximize" aria-label="Maximize">▢</button>
+          <button class="btn close" title="Close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="content"></div>
+      <div class="resizer resizer-se" aria-hidden="true"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
